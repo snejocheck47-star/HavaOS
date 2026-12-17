@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><link rel="manifest" href="manifest.webmanifest"><title>HavaOS 2.0</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="wall"></div>
+<header class="status" id="status"><span id="clock">09:41</span><span>◈ ▮▮▮ ▰</span></header>
+<main id="home" class="home">
+ <div class="homehead"><div><div class="eyebrow" id="date"></div><h1>HavaOS <em>2.0</em></h1><p>Технологии. Просто. Красиво.</p></div><button class="profile" onclick="openApp('Профиль')">H</button></div>
+ <div class="smartwidget"><div><small>ЧЕТВЕРГ · ВАШ ДЕНЬ</small><strong id="bigclock">09:41</strong><span>Добро пожаловать домой</span></div><div class="weathericon">☼</div></div>
+ <button class="search" onclick="openApp('Поиск')">⌕ <span>Поиск в HavaOS</span><kbd>⌕</kbd></button>
+ <div class="section"><b>Избранное</b><span>Настроено в HavaOS</span></div>
+ <div class="appgrid">
+  <button class="app" onclick="openApp('Телефон')"><i class="ico green">☎</i><span>Телефон</span></button>
+  <button class="app" onclick="openApp('HavaMessgaer')"><i class="ico blue">✉</i><span>HavaMessgaer</span></button>
+  <button class="app" onclick="openApp('Камера')"><i class="ico gray">◉</i><span>Камера</span></button>
+  <button class="app" onclick="openApp('Фото')"><i class="ico pink">▧</i><span>Фото</span></button>
+  <button class="app" onclick="openApp('HavaStore')"><i class="ico cyan">▣</i><span>HavaStore</span></button>
+  <button class="app" onclick="openApp('Настройки')"><i class="ico slate">⚙</i><span>Настройки</span></button>
+  <button class="app" onclick="openApp('Заметки')"><i class="ico yellow">▤</i><span>Заметки</span></button>
+  <button class="app" onclick="openApp('Калькулятор')"><i class="ico orange">＋</i><span>Калькулятор</span></button>
+  <button class="app" onclick="openApp('Рыбалка 3D')"><i class="ico aqua">♧</i><span>Рыбалка 3D</span></button>
+  <button class="app" onclick="openApp('Шахматы с рандомом')"><i class="ico ivory">♞</i><span>Шахматы</span></button>
+  <button class="app" onclick="openApp('ColaBox')"><i class="ico red">C</i><span>ColaBox</span></button>
+  <button class="app" onclick="openApp('SVOThunder')"><i class="ico amber">ϟ</i><span>SVOThunder</span></button>
+ </div>
+ <nav class="dock"><button onclick="openApp('Телефон')">☎</button><button onclick="openApp('HavaMessgaer')">✉</button><button onclick="openApp('Браузер')">◎</button><button onclick="openLibrary()">⠿</button></nav>
+</main>
+<section id="view" class="view hidden"><header class="appbar"><button onclick="goHome()">‹</button><b id="apptitle"></b><button onclick="goHome()">⌂</button></header><div id="content" class="content"></div></section>
+<section id="lock" class="lock hidden"><div class="lockstatus" id="lockstatus">09:41</div><div class="lockdate" id="lockdate"></div><div class="lockhint">HavaOS</div><div class="lockbottom"><button onclick="unlock()">Нажмите, чтобы открыть</button><button onclick="openControl()">⌄</button></div></section>
+<section id="shade" class="shade hidden"><div class="handle"></div><div class="shadehead"><div><strong id="shadetime"></strong><p id="shadedate"></p></div><button onclick="closeControl()">✕</button></div><div class="quickgrid"><button class="quick on" onclick="this.classList.toggle('on')">◉<small>Wi-Fi</small></button><button class="quick on" onclick="this.classList.toggle('on')">ᛒ<small>Bluetooth</small></button><button class="quick" onclick="this.classList.toggle('on')">◐<small>Фокус</small></button><button class="quick" onclick="this.classList.toggle('on')">☾<small>Тёмная тема</small></button></div><div class="brightness">☼ <input type="range" min="45" max="100" value="90" oninput="document.documentElement.style.setProperty('--brightness',this.value/100)"></div><div class="notifications"><b>Уведомления</b><div class="notification"><span class="noticon">H</span><div><b>HavaOS</b><p>Добро пожаловать в версию 2.0</p><small>Только что</small></div></div><div class="notification"><span class="noticon bluebg">✉</span><div><b>HavaMessgaer</b><p>Здесь будут отображаться новые сообщения</p><small>Демо-уведомление</small></div></div></div><div class="shadefoot">Центр управления HavaOS</div></section>
+<section id="library" class="library hidden"><div class="handle"></div><h2>Библиотека приложений</h2><input id="filterapps" placeholder="Найти приложение..." oninput="filterLibrary(this.value)"><div id="librarygrid" class="librarygrid"></div></section>
+<script src="app.js"></script></body></html>
